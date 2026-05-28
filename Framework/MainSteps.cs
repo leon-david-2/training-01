@@ -8,8 +8,12 @@ public class Tests
     }
 
     [Test]
-    public void Test1()
+    [TestCase(15, 0)]
+    [TestCase(5, 5)]
+    [TestCase(7, 8)]
+    public void Test1(int a, int b)
     {
-        Assert.Pass();
+        int sum = a+b;
+        Assert.That(sum, Is.EqualTo(15), "The numbers won't add 15");
     }
 }
